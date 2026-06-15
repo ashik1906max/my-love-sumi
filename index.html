@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sumi ❤️ Anto</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+
+body{
+background:#050816;
+overflow:hidden;
+color:white;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-3;
+}
+
+.page{
+display:none;
+height:100vh;
+width:100%;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:25px;
+opacity:0;
+transform:scale(0.95);
+transition:0.8s ease;
+}
+
+.active{
+display:flex;
+opacity:1;
+transform:scale(1);
+}
+
+.glass{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+padding:35px;
+border-radius:25px;
+max-width:900px;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff4da6;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+h1,h2{
+margin-bottom:15px;
+}
+
+.title{
+font-size:3rem;
+background:linear-gradient(90deg,#ff4da6,#00ffff,#ffcc00);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.counter{
+font-size:22px;
+margin-top:10px;
+}
+
+.letter{
+line-height:1.8;
+font-size:18px;
+max-width:700px;
+}
+
+.particle{
+position:fixed;
+font-size:20px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh)}
+to{transform:translateY(-120vh)}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<div class="glass">
+<h1>🔐 Secret Code</h1>
+<input type="password" id="pass">
+<br>
+<button onclick="checkPass()">Enter ❤️</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<div class="glass">
+<h1 class="title">Sumi ❤️ Anto</h1>
+<p>Welcome to our love universe</p>
+<button onclick="next()">Start Journey ✨</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<div class="glass">
+<h2>❤️ Since 19 June 2021</h2>
+<div class="counter" id="counter"></div>
+<button onclick="next()">Continue</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+<div class="glass">
+<h2>💖 Why I Love You</h2>
+<div id="reason"></div>
+<button onclick="newReason()">Another</button>
+<button onclick="next()">Next</button>
+</div>
+</div>
+
+<!-- PAGE 5 LETTER -->
+<div class="page" id="p5">
+<div class="glass">
+<h2>💌 Love Letter</h2>
+
+<div class="letter">
+
+My dearest Sumi,<br><br>
+
+From 19 June 2021, you became my peace and happiness.<br><br>
+
+I may not be perfect, but my love for you is always real.<br><br>
+
+No matter what happens, I will always choose you ❤️<br><br>
+
+Forever yours,<br>
+<strong>Anto</strong>
+
+</div>
+
+<button onclick="next()">Continue</button>
+</div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="p6">
+<div class="glass">
+<h2>💍 Promise</h2>
+<p>I will always stay with you ❤️</p>
+<button onclick="next()">Continue</button>
+</div>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="p7">
+<div class="glass">
+<h1>❤️ Sumi ❤️</h1>
+<p>You are my forever</p>
+<button onclick="finish()">Open Surprise 🎁</button>
+</div>
+</div>
+
+<script>
+
+let pages=document.querySelectorAll(".page");
+let i=0;
+
+function next(){
+pages[i].classList.remove("active");
+i++;
+pages[i].classList.add("active");
+}
+
+function checkPass(){
+if(pass.value==="anto+sumi1906"){
+next();
+startCounter();
+}
+else alert("Wrong Password 💔");
+}
+
+/* LOVE COUNTER */
+function startCounter(){
+setInterval(()=>{
+let start=new Date("2021-06-19");
+let now=new Date();
+let diff=now-start;
+
+let d=Math.floor(diff/86400000);
+let h=Math.floor(diff/3600000)%24;
+let m=Math.floor(diff/60000)%60;
+let s=Math.floor(diff/1000)%60;
+
+counter.innerHTML=`${d} Days ❤️ ${h} Hours ❤️ ${m} Minutes ❤️ ${s} Seconds`;
+},1000);
+}
+
+/* REASONS */
+let reasons=[
+"You are my peace ❤️",
+"You are my happiness ❤️",
+"You are my soulmate ❤️",
+"You are my Sumi ❤️"
+];
+
+function newReason(){
+reason.innerHTML=reasons[Math.floor(Math.random()*reasons.length)];
+}
+newReason();
+
+/* PARTICLES */
+function spawn(icon){
+let el=document.createElement("div");
+el.className="particle";
+el.innerHTML=icon;
+el.style.left=Math.random()*100+"vw";
+el.style.fontSize=(18+Math.random()*20)+"px";
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),9000);
+}
+
+setInterval(()=>spawn("❤️"),300);
+setInterval(()=>spawn("🌹"),500);
+
+/* FINAL */
+function finish(){
+for(let i=0;i<120;i++){
+spawn("🎉");
+spawn("❤️");
+}
+alert("Sumi ❤️ You are my forever");
+}
+
+/* STARS */
+const c=document.getElementById("bg");
+const ctx=c.getContext("2d");
+c.width=window.innerWidth;
+c.height=window.innerHeight;
+
+let stars=[];
+for(let i=0;i<160;i++){
+stars.push({
+x:Math.random()*c.width,
+y:Math.random()*c.height,
+r:Math.random()*2
+});
+}
+
+function draw(){
+ctx.clearRect(0,0,c.width,c.height);
+ctx.fillStyle="white";
+stars.forEach(s=>{
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fill();
+});
+requestAnimationFrame(draw);
+}
+draw();
+
+</script>
+
+</body>
+</html>
